@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="topbar">
+  <h2 class="section-title">Вхід в адмін панель</h2>
+  <a href="/"><button class="btn small secondary">Назад</button></a>
+</div>
+
+<div class="glass card">
+  <form method="post" class="form-grid">
+    <div class="field">
+      <label>Пароль</label>
+      <input class="input" type="password" name="password" required>
+    </div>
+    {% if error %}
+    <div class="hint" style="color:#ffd5d5">{{ error }}</div>
+    {% endif %}
+    <button class="btn" type="submit">Увійти</button>
+  </form>
+</div>
+{% endblock %}

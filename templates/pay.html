@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="topbar">
+  <h2 class="section-title">Оплата</h2>
+  <a href="/"><button class="btn small secondary">Назад</button></a>
+</div>
+
+<div class="glass card">
+  <div class="order-card">
+    <strong>Код:</strong> {{ order.order_code }}<br>
+    <strong>Послуга:</strong> {{ order.service }}<br><br>
+    <div class="hint">
+      PrivatBank<br>
+      Картка: <strong>{{ privat_card }}</strong><br>
+      Отримувач: <strong>{{ privat_receiver }}</strong>
+    </div>
+    <form method="post" style="margin-top:16px">
+      <button class="btn" type="submit">Я оплатив / Я оплатила</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

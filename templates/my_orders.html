@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="topbar">
+  <h2 class="section-title">Мої замовлення</h2>
+  <a href="/"><button class="btn small secondary">Назад</button></a>
+</div>
+
+<div class="glass card">
+  <form method="post" class="form-grid">
+    <div class="row two">
+      <div class="field">
+        <label>Код замовлення</label>
+        <input class="input" name="order_code" required>
+      </div>
+      <div class="field">
+        <label>Контакт</label>
+        <input class="input" name="contact" required>
+      </div>
+    </div>
+    <button class="btn" type="submit">Подивитися замовлення</button>
+  </form>
+  {% if error %}
+  <div class="hint" style="color:#ffd5d5">{{ error }}</div>
+  {% endif %}
+</div>
+
+{% if order %}
+<div class="glass card">
+  <div class="order-card">
+    <strong>Код:</strong> {{ order.order_code }}<br>
+    <strong>Ім'я:</strong> {{ order.name }}<br>
+    <strong>Контакт:</strong> {{ order.contact }}<br>
+    <strong>Адреса:</strong> {{ order.address }}<br>
+    <strong>Послуга:</strong> {{ order.service }}<br>
+    <strong>Статус:</strong>
+    {% if order.status == "pending" %}<span class="status pending">Очікує підтвердження</span>{% endif %}
+    {% if order.status == "approved" %}<span class="status approved">Підтверджено</span>{% endif %}
+    {% if order.status == "paid" %}<span class="status paid">Оплачено</span>{% endif %}
+    {% if order.status == "done" %}<span class="status done">Виконано</span>{% endif %}
+    {% if order.status == "approved" %}
+    <br><br><a href="/pay/{{ order.order_code }}"><button class="btn">Оплатити</button></a>
+    {% endif %}
+    {% if order.status == "paid" %}
+    <div class="hint">Оплата відмічена. Очікуйте завершення замовлення.</div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

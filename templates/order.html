@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block extra_head %}
+<script>
+function previewFile(input){
+  const preview = document.getElementById("preview");
+  const file = input.files && input.files[0];
+  if(!file){ preview.style.display = "none"; preview.src = ""; return; }
+  if(file.type.startsWith("image/")){
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  } else {
+    preview.style.display = "none";
+  }
+}
+</script>
+{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h2 class="section-title">Замовлення перекладу</h2>
+  <a href="/"><button class="btn small secondary">Назад</button></a>
+</div>
+
+<div class="glass card">
+  <form action="/send_order" method="post" enctype="multipart/form-data" class="form-grid">
+    <div class="row two">
+      <div class="field">
+        <label>Ваше ім'я</label>
+        <input class="input" name="name" required>
+      </div>
+      <div class="field">
+        <label>Контакт</label>
+        <input class="input" name="contact" required>
+      </div>
+    </div>
+    <div class="field">
+      <label>Адреса доставки документів</label>
+      <input class="input" name="address" required>
+    </div>
+    <div class="field">
+      <label>Тип перекладу</label>
+      <select class="input" name="service" required>
+        <option>Переклад документа</option>
+        <option>Переклад посвідчення</option>
+        <option>Переклад паспорта</option>
+        <option>Переклад свідоцтва</option>
+        <option>Інше</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Опис</label>
+      <textarea name="description" placeholder="Напишіть, що потрібно перекласти"></textarea>
+    </div>
+    <div class="field">
+      <label>Фото або PDF документа</label>
+      <input class="input" type="file" name="document" accept=".jpg,.jpeg,.png,.webp,.pdf" onchange="previewFile(this)">
+      <img id="preview" class="preview" style="display:none" alt="preview">
+    </div>
+    <button class="btn" type="submit">Надіслати замовлення</button>
+  </form>
+</div>
+{% endblock %}

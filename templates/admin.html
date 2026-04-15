@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="topbar">
+  <h2 class="section-title">Адмін панель</h2>
+  <a href="/logout"><button class="btn small secondary">Вийти</button></a>
+</div>
+
+<div class="order-list">
+  {% for o in orders %}
+  <div class="glass card">
+    <div class="order-card">
+      <strong>{{ o.name }}</strong><br>
+      Код: {{ o.order_code }}<br>
+      Контакт: {{ o.contact }}<br>
+      Адреса: {{ o.address }}<br>
+      Послуга: {{ o.service }}<br>
+      {% if o.description %}Опис: {{ o.description }}<br>{% endif %}
+      Статус:
+      {% if o.status == "pending" %}<span class="status pending">Очікує</span>{% endif %}
+      {% if o.status == "approved" %}<span class="status approved">Підтверджено</span>{% endif %}
+      {% if o.status == "paid" %}<span class="status paid">Оплачено</span>{% endif %}
+      {% if o.status == "done" %}<span class="status done">Виконано</span>{% endif %}
+
+      {% if o.file_stored %}
+        {% if o.file_stored.lower().endswith((".png",".jpg",".jpeg",".webp")) %}
+          <img class="preview" src="/uploads/{{ o.file_stored }}" alt="document">
+        {% else %}
+          <div class="hint"><a href="/uploads/{{ o.file_stored }}" target="_blank">Відкрити PDF / файл</a></div>
+        {% endif %}
+      {% endif %}
+
+      <div class="nav-grid" style="margin-top:14px">
+        {% if o.status == "pending" %}
+        <a href="/approve/{{ o.order_code }}"><button class="btn small">Підтвердити</button></a>
+        {% endif %}
+        {% if o.status == "paid" %}
+        <a href="/mark_done/{{ o.order_code }}"><button class="btn small secondary">Позначити як виконано</button></a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="glass card">Замовлень поки немає.</div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glass card">
+  <h2 class="section-title">{{ title }}</h2>
+  <p>{{ message }}</p>
+  {% if order_code %}
+  <div class="hint">
+    Код замовлення: <strong>{{ order_code }}</strong><br>
+    Контакт для перевірки: <strong>{{ contact }}</strong>
+  </div>
+  {% endif %}
+  <div class="nav-grid" style="margin-top:16px">
+    <a href="/"><button class="btn">На головну</button></a>
+    <a href="/my_orders"><button class="btn secondary">Мої замовлення</button></a>
+  </div>
+</div>
+{% endblock %}

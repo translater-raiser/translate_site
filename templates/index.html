@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1 class="title">ПЕРЕКЛАД<br>ДОКУМЕНТІВ</h1>
+  </div>
+  <div class="glass card">
+    <strong>{{ support_name }}</strong><br>
+    phone: {{ support_phone }}<br>
+    Country: {{ support_country }}<br>
+    City: {{ support_city }}<br>
+    <div class="hint">Техпідтримка: {{ support_name }}</div>
+  </div>
+</section>
+
+<div class="nav-grid">
+  <a href="/order"><button class="btn">Замовити переклад</button></a>
+  <a href="/my_orders"><button class="btn">Мої замовлення</button></a>
+  <a href="/reviews"><button class="btn secondary">Відгуки клієнтів</button></a>
+  <a href="/login"><button class="btn secondary">Адмін панель</button></a>
+</div>
+{% endblock %}

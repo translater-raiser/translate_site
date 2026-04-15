@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="topbar">
+  <h2 class="section-title">Відгуки клієнтів</h2>
+  <a href="/"><button class="btn small secondary">Назад</button></a>
+</div>
+
+<div class="glass card">
+  <form method="post" class="form-grid">
+    <div class="row two">
+      <div class="field">
+        <label>Ім'я</label>
+        <input class="input" name="name">
+      </div>
+      <div class="field">
+        <label>Оцінка</label>
+        <select class="input" name="rating">
+          <option value="5">5</option>
+          <option value="4">4</option>
+          <option value="3">3</option>
+          <option value="2">2</option>
+          <option value="1">1</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Ваш відгук</label>
+      <textarea name="text" required></textarea>
+    </div>
+    <button class="btn" type="submit">Опублікувати</button>
+  </form>
+</div>
+
+<div class="review-list">
+  {% for r in reviews %}
+  <div class="glass card">
+    <div class="review-head">
+      <div class="avatar">👤</div>
+      <div>
+        <strong>{{ r.name }}</strong><br>
+        <span class="stars">{{ "★" * r.rating }}{{ "☆" * (5-r.rating) }}</span>
+      </div>
+    </div>
+    <div style="margin-top:12px">{{ r.text }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
